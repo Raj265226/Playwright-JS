@@ -1,0 +1,12 @@
+[
+    {
+        "name": "Rohit",
+        "email": "rohit@test.com",
+        "status": "Pass"
+    },
+    {
+        "name": "Rahul",
+        "email": "rahul@test.com",
+        "status": "Pass"
+    }
+]

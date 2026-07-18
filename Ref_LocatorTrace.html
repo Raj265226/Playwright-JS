@@ -1,0 +1,134 @@
+<!----------------------------------------getByLabel()---------------------------------------->
+<label for="username">Username</label>
+<input
+id="username"
+type="text">
+<!--playwright expression
+await page.getByLabel('Username').fill('Rohit')
+Playwright automatically understands the relationship. <label for="username"> connected to <input id="username">
+-->
+<label>Email</label>
+<input type="email">
+<!--playwright expression
+await page.getByLabel('Email').fill('abc@xyz.com')
+
+Useful for - Form fields with <label>
+-->
+
+<!----------------------------------------getByPlaceholder()---------------------------------------->
+<input
+placeholder="Enter Username">
+<!--playwright expression
+await page.getByPlaceholder('Enter Username').fill('Rohit')
+-->
+<input
+placeholder="Enter Password">
+<!--playwright expression
+await page.getByPlaceholder('Enter Password').fill('Admin123')
+
+Useful for - Inputs with placeholder
+-->
+
+<!----------------------------------------getByRole()---------------------------------------->
+<button type="submit">Login</button>
+<!--playwright expression
+await page.getByRole('button', { name: 'Login' }).click()
+Role  → button      Name  → Login 
+-->
+<a href="/home">Home</a>
+<!--playwright expression
+await page.getByRole('link', { name: 'Home' }).click()
+
+HTML Element            -           Role
+<button>	                        button	         
+<input type="text">	                textbox	          
+<textarea>	                        textbox	          
+<a>	                                link	            
+<input type="checkbox">	            checkbox	       
+<input type="radio">	            radio	            
+<select>	                        combobox	       
+
+Useful for - Buttons, Links, Checkboxes, Radio Buttons
+-->
+
+<!----------------------------------------locator() CSS---------------------------------------->
+<input
+id="username">
+<!--playwright expression
+await page.locator('#username').fill('Rohit')
+-->
+<button
+class="login-btn">
+Login
+</button>
+<!--playwright expression
+await page.locator('.login-btn').click()
+-->
+<input
+name="email">
+<!--playwright expression
+await page.locator('[name="email"]').fill('abc@xyz.com')
+
+Useful for - CSS selectors (#id, .class, [attribute=value])
+-->
+
+<!----------------------------------------getByText()---------------------------------------->
+<button>Submit</button>
+<!--playwright expression
+await page.getByText('Submit').click()
+-->
+<h2>Registration Successful</h2>
+<!--playwright expression
+await expect(page.getByText('Registration Successful')).toBeVisible()
+await expect(page.getByText('Registration Successful', { exact: true })).toBeVisible()
+
+Useful for - Visible text on the page
+-->
+
+<!----------------------------------------getByTestId()---------------------------------------->
+<input
+data-testid="username">
+<!--playwright expression
+await page.getByTestId('username').fill('Rohit')
+-->
+<button
+data-testid="login-btn">
+Login
+</button>
+<!--playwright expression
+await page.getByTestId('login-btn').click()
+
+Useful for - data-testid attributes (most stable in enterprise apps)
+-->
+
+<!----------------------------------------locator() XPATH---------------------------------------->
+<button id="submit">
+Submit
+</button>
+<!--playwright expression
+await page.locator("//button[@id='submit']").click()
+-->
+<input
+id="username">
+<!--playwright expression
+await page.locator("//input[@id='username']").fill('Rohit')
+
+Useful for - Use only when no better locator is available.
+-->
+
+<!----------------------------------------getByAltText()---------------------------------------->
+<img
+src="logo.png"
+alt="Company Logo">
+<!--playwright expression
+await page.getByAltText('Company Logo').click()
+-->
+
+<!----------------------------------------getByTitle()---------------------------------------->
+<button
+title="Refresh">
+🔄
+</button>
+<!--playwright expression
+await page.getByTitle('Refresh').click()
+-->

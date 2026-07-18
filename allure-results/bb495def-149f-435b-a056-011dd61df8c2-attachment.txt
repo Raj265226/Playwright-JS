@@ -1,0 +1,22 @@
+[
+    {
+        "user_id": 1,
+        "user_name": "Rohit",
+        "email": "rohit@xyz.com"
+    },
+    {
+        "user_id": 2,
+        "user_name": "Raj",
+        "email": "raj@xyz.com"
+    },
+    {
+        "user_id": 3,
+        "user_name": "Rahul",
+        "email": "rahul@xyz.com"
+    },
+    {
+        "user_id": 4,
+        "user_name": "Rahul",
+        "email": "rahul@xyz.com"
+    }
+]

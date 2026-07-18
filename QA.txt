@@ -1,0 +1,97 @@
+Types of test possible -    Functional      API     Accessbility
+Features of playwright -
+ Cross-Browser - a single Playwright script can test multiple browsers without rewriting the code
+ Cross-Platform - Playwright scripts run on different operating systems without modification
+ Cross-Language - Playwright can be used with different programming languages
+ Testing Mobile Web - Playwright can emulate mobile devices to test mobile websites without needing a real phone
+ Auto-wait - Auto-wait automatically waits for elements to become visible, enabled, and stable before performing actions
+ Tracing - Tracing records everything that happens during test execution.It captures - Clicks, Screenshots, Network requests,
+           Console logs. Ex- If a test fails on step 15, you can replay the execution to see exactly what happened.
+ Codegen - Codegen records your browser actions and generates Playwright code automatically.
+ Playwright Inspector - Playwright Inspector is used to debug tests interactively by executing them step by step.
+ Trace Viewer - Trace Viewer helps analyze failed tests by replaying every recorded action with screenshots and logs.
+
+Async - async is used before a function to make it asynchronous. It always returns a Promise and allows us to use await inside
+        the function.
+Why async use in playwright - We use async because Playwright methods like goto(), click(), and fill() are asynchronous and return
+        Promises. async lets us use await so that each action completes before the next one starts
+Await - await is a keyword used inside an async function to wait for a Promise to be resolved before executing the next line of code
+Promise - A Promise is a JavaScript object that represents the eventual result of an asynchronous operation. It can be in one of 
+        3 states: Pending, Resolved or Rejected.
+Why we use promise - We use Promises to handle asynchronous operations like API calls, file operations, or browser actions without
+        blocking the execution of the program.
+Hooks - Hooks are special methods that execute before or after test execution. They help perform common setup and cleanup tasks,
+        reducing duplicate code.Ex:Open a browser   Log in before each test   Close the browser   Delete test data after execution
+Types of hooks - beforeAll, beforeEach, afterEach, afterAll
+        test hooked with beforeAll/afterAll will run only once when the file will be executed
+        test hooked with beforeEach/afterEach will run no of times tests present in the file when file will be executed
+Fixture - A fixture is an object provided automatically by the Playwright Test Runner. It prepares the required resources 
+        (such as browser, page, context, or API request) before the test starts and cleans them up after the test finishes.
+ Browser Fixture - The browser fixture represents the actual browser instance. Ex - Chromium, Firefox, WebKit
+ Context Fixture - A BrowserContext is an isolated browser session.Each context has:Cookies, Cache, Local Storage, Session Storage
+ Page Fixture - A page represents a browser tab. Ex - Everything you automate happens on the page.
+ Request Fixture - The request fixture is used for API Testing. Instead of using Axios or Fetch API, Playwright provides request 
+Preferred locators - The best locator is getByRole() whenever applicable because it uses accessibility information, making tests
+        more reliable and maintainable. If getByRole() isn't suitable, use other user-facing locators like getByLabel(), 
+        getByPlaceholder(), or getByTestId(). Use CSS/XPath (locator()) only when necessary
+Annotations - Annotations in Playwright are used to control the execution of test cases. They allow us to skip tests, mark tests
+        as expected to fail, run only specific tests, or slow down test execution.
+        They are mainly used for:Skipping tests, Running selected tests, Marking known failures, Handling browser-specific tests
+    test.skip() is used to skip a test that should not run, either permanently or based on a condition.
+    test.only() is used during development to execute only one specific test while ignoring all others.
+    test.describe.only() is used to run Test suite for selected Scenarios
+    test.fail() is used for known bugs. It tells Playwright that the test is expected to fail until the issue is fixed.
+    test.fixme() skips tests that cannot run because the feature is incomplete or blocked by a major issue.
+    test.slow() Marks a test as slow.Playwright automatically increases the timeout (approximately 3× the default timeout).
+    test.describe.skip() Skips the entire test suite
+Locators - check 'Ref_LocatorTrace.html' file
+Assertion - check 'testAssert.test.js' file as it includes all assertions
+What is setChecked() in Playwright?
+setChecked() - It is used with native HTML checkboxes to explicitly set their checked state. Passing true checks the checkbox,
+               while passing false unchecks it. Unlike click(), it ensures the checkbox reaches the desired state instead of
+                simply toggling it.
+Waits - Unlike Selenium, Playwright does not have Implicit Wait or Explicit Wait. It mainly relies on Auto-Waiting, but it
+        also provides several explicit wait methods for specific situations.
+  waitForSelector() - Waits until a specific element appears in the DOM or reaches a desired state.
+  waitForTimeout() - Pauses execution for a fixed amount of time.
+  waitForNavigation() - Waits until a page navigation completes
+Can we use .catch() instead of async/await?
+    Yes. Since dialog.dismiss() returns a Promise, it can be handled either with await inside an async function or by attaching
+   .then() and .catch(). In Playwright, I prefer async/await because it makes asynchronous code more readable and easier to
+    maintain. .catch(() => {}) simply suppresses any errors from the Promise, which can be useful in some scenarios but may
+     also hide problems if overused.
+What is the difference between HTML Frames, iFrames, and CSS Frames?
+   HTML Frames use the <frame> element inside a <frameset> to divide the browser window into multiple sections. They are
+        obsolete in HTML5 and are rarely used today.
+   An iFrame uses the <iframe> element to embed one webpage inside another webpage. This is the standard approach in modern
+        web applications, and in Playwright we handle it using frameLocator() or page.frame().
+   A CSS Frame is not an actual HTML frame. It generally refers to creating a frame-like appearance using CSS properties such as
+        border, or in some contexts it may refer to CSS frameworks like Bootstrap. It does not create a separate browsing context
+         like an iframe.
+Why are we using XLSX.utils.sheet_to_json() even though there is no utils file?
+   Utils is not a separate file in my project. It is a built-in namespace provided by the xlsx library. When I import
+    the library using import XLSX from "xlsx", I get access to methods like readFile(), writeFile(), and the utils
+    object. The utils object contains helper methods such as sheet_to_json() and json_to_sheet() for converting Excel
+    worksheets into JavaScript objects and vice versa. It's similar to using fs.readFileSync() from the Node.js fs
+    module—readFileSync() is part of the imported module, not a file I created.
+How do you capture a screenshot only when a test fails?
+  Configure it in playwright.config.js.
+  use: {screenshot: "only-on-failure"}
+What is defineConfig()
+  defineConfig() is a helper function provided by Playwright to define all the project-level configuration in one place.
+  Instead of repeating settings in every test file, we configure them once in playwright.config.js (or .ts). It
+   improves readability, provides IntelliSense and validation in editors, and ensures the same configuration is used
+    across all tests.
+    import {defineConfig} from '@playwright/test'
+    export default defineConfig({
+                                use:{
+                                   video: {
+                                        mode: 'on-first-retry' , 
+                                        size: {width: 1920, height:1080},
+                                        },},})
+What is Trace Viewer?
+  Trace Viewer is a built-in Playwright debugging tool that records everything that happens during a test execution.
+  It captures each user action, screenshots, DOM snapshots, network requests, console logs, timings, and source code, 
+  allowing us to replay the test step by step after execution.
+  change config file - enable trace: 'on-first-retry'
+  if fails then run - npx playwright show-trace trace.zip

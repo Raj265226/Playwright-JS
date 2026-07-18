@@ -1,0 +1,36 @@
+1.npm init playwright@latest
+// JS 
+2.update package.json 
+// Add - "type": "module"
+    {
+    "name": "Playwright-JS",
+    "type": "module"
+    }
+3.npx playwright show-report
+4.npx playwright --version
+5.npx playwright codegen <url of automation>
+  npx playwright codegen --browser firefox
+  npx playwright codegen -o tests/example.spec.js
+  npx playwright codegen --viewport-size=800,600
+  npx playwright codegen --device='iPhone 15 Pro Max'
+  npx playwright codegen --color-scheme=dark
+6.Test will run if we follow Filename format like - login.spec.js / login.test.js 
+7.Run testcase - 
+  npx playwright test
+  npx playwright test --workers=2
+  npx playwright test <name of the file>  ex - npx playwright test tests/demoqa.test.js 
+  npx playwright test <name of the file1>  <name of the file2>
+  npx playwright test -g  'Launch website'  #It will run all test which has this string in test title
+  npx playwright test --project=firefox
+  npx playwright --headed                   #2 testcases will run in all 3 browsers 
+  npx playwright --debug                    #will open on debug mode in all browsers
+  npx playwright <name of the file>:<line of test> --debug      #not works in my test scenario
+8.If you declare page as a global variable and initialize it in beforeAll() using browser.newPage(), you should use
+        that global page throughout your tests. In that case, you do not use the Playwright page fixture (async ({ page }))
+        in beforeEach(), test cases, or afterEach() because it would create a different page object.
+9.npm install xlsx csv-parse -- for xlsx and csv reader
+10.npm install -g allure-commandline --save-dev 
+   npm install @playwright/test allure-playwright --save-dev
+11.allure generate allure-results --clean -o allure-report
+   allure open allure-report
+12.npm install auto-playwright -D
